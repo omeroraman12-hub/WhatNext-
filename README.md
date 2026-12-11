@@ -1,36 +1,32 @@
-# WhatNext? ✦
+# WhatNext? — Your future. Your possibilities.
 
-### Your future. Your possibilities.
+Interactive major-discovery app for high school students and applicants.
+Next.js 14 (App Router) · TypeScript · Tailwind CSS · Framer Motion · Lucide.
 
-WhatNext? is an interactive academic and career discovery platform designed to help high school students and university applicants explore academic disciplines, discover their interests, and make more informed decisions about their future.
+## Run locally
+```bash
+npm install
+npm run dev   # http://localhost:3000
+```
 
-## ✨ Vision
+## Deploy (GitHub → Vercel)
+1. Create a GitHub repo and push this folder (see commands below).
+2. On vercel.com choose **Add New → Project**, import the repo, keep the defaults (Framework: Next.js), click **Deploy**.
+3. Every `git push` to `main` redeploys automatically.
 
-Choosing a university major can be overwhelming. WhatNext? aims to make this journey more accessible, interactive, and insightful.
+```bash
+git init && git add . && git commit -m "WhatNext? v0.1"
+git branch -M main
+git remote add origin https://github.com/<you>/whatnext.git
+git push -u origin main
+```
 
-Rather than simply recommending a degree, the platform helps students understand themselves, explore different academic fields, and discover possibilities they may never have considered.
+## Structure
+- `lib/data.ts` — categories, interests, majors (edit here to add content or translate to Turkish)
+- `lib/engine.ts` — explainable recommendation engine (swap `scoreMajor` to upgrade later)
+- `lib/store.tsx` — saved majors, comparison, assessment, explored fields (localStorage)
+- `components/` — Hero3D, Ambient background, Tilt, Magnetic, Radar, cards, shell
+- `app/` — landing, `/discover`, `/categories`, `/interests`, `/majors`, `/majors/[slug]`, `/results`, `/compare`, `/my-path`
 
-## 🚀 Features
-
-- **Discover Yourself:** Explore your academic interests and preferences.
-- **Academic Discovery:** Browse different academic disciplines.
-- **Major Explorer:** Learn about university majors, courses, and career paths.
-- **Personalized Recommendations:** Discover majors based on your interests.
-- **Major Comparison:** Compare academic fields side by side.
-- **My Path:** Build your personal academic exploration map.
-
-## 🧪 Technology Stack
-
-- Next.js
-- React
-- TypeScript
-- Tailwind CSS
-- Framer Motion
-- Supabase 
-
-## 🎯 Project Goals
-
-- Make academic exploration more accessible.
-- Help students discover less familiar university majors.
-- Build an explainable recommendation system.
-- Connect academic interests with real-world career possibilities.
+## Next steps
+Supabase for accounts and synced saves, FastAPI for a smarter recommender, Turkish i18n, university-specific curricula.
